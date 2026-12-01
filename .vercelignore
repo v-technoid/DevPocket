@@ -1,0 +1,7 @@
+# Files the live site does not need. Everything else is served as is (no build step).
+README.md
+docs/
+scripts/
+.git/
+.github/
+*.zip

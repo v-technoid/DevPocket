@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DevPocket</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="100 everyday developer tools in one browser tab. Private, free and they keep working offline.">
+<meta name="theme-color" content="#F4F5F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1015" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="stylesheet" href="css/tools.css">
+<link rel="stylesheet" href="css/landing.css">
+<script src="js/theme-boot.js"></script>
+</head>
+<body class="landing">
+<!-- One page, two views. js/core/router.js shows one at a time based on the URL hash.
+     Landing view: no hash, #welcome, #why #when #how #try #tools #faq
+     Toolbox view: #home, a category (#c-format) or a tool (#jwt) -->
+
+<!-- ============ Landing view ============ -->
+<div id="landingView">
+<header class="lnav">
+  <div class="wrap lnav-in">
+    <a class="lbrand" href="#top" aria-label="DevPocket, back to top"><span class="brand-mark">{/}</span><span class="brand-name">dev<b>/</b>pocket</span></a>
+    <nav class="lnav-links" aria-label="Sections">
+      <a href="#why">Why</a><a href="#when">When</a><a href="#how">How</a><a href="#tools">Tools</a><a href="#faq">FAQ</a>
+    </nav>
+    <button class="icon-btn" id="lThemeBtn" type="button" aria-label="Switch theme"></button>
+    <a class="btn primary" href="#home"><span class="hide-sm">Open the toolbox</span><span class="show-sm">Open</span><i data-icon="arrow-right"></i></a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 1. Hero: what it is, who it is for, why it matters -->
+  <section class="lhero" aria-labelledby="heroH">
+    <canvas class="hero-field" aria-hidden="true"></canvas>
+    <div class="wrap lhero-grid">
+      <div class="lhero-copy">
+        <div class="rise eyebrow-pill" style="--d:0"><span class="pulse"></span>Free · Private · Works offline</div>
+        <h1 id="heroH" class="hero-h"><span class="rise" style="--d:1">Every small dev job,</span> <span class="rise" style="--d:2"><em class="hl">done in one tab.</em></span></h1>
+        <p class="lead rise" style="--d:3"><b>DevPocket</b> is 100 everyday developer tools, like a JSON formatter, JWT decoder, regex tester and cron explainer, that run entirely in your browser. Nothing you paste ever leaves your laptop, and it keeps working with no internet.</p>
+        <ul class="hero-points rise" style="--d:4">
+          <li><i data-icon="lock"></i><span><b>Safe for real data.</b> Paste production tokens, logs and configs without sending them to a stranger's server.</span></li>
+          <li><i data-icon="offline"></i><span><b>Works anywhere.</b> On a flight, behind a broken VPN, or on a locked down client network.</span></li>
+          <li><i data-icon="zap"></i><span><b>No hunting.</b> Paste anything and the right tool opens. No ads, no sign up, no twelve open tabs.</span></li>
+        </ul>
+        <div class="hero-cta rise" style="--d:5">
+          <a class="btn xl primary" href="#home"><i data-icon="grid"></i>Open the toolbox</a>
+          <a class="btn xl" href="#try"><i data-icon="paste"></i>Try a paste</a>
+        </div>
+        <p class="hero-note rise" style="--d:6">For backend, frontend, DevOps and QA engineers, and students learning the ropes.</p>
+      </div>
+      <div class="demo rise" style="--d:3" role="region" aria-label="Live demo of smart paste">
+        <div class="demo-top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="demo-title mono">smart paste, live</span><span class="pill ok sm"><i data-icon="offline"></i>offline</span></div>
+        <div class="demo-in mono"><span class="prompt">›</span><span class="typed">1761100000</span><span class="caret" aria-hidden="true"></span></div>
+        <div class="demo-route"><span class="route-line" aria-hidden="true"></span><span class="route-chip"></span></div>
+        <div class="demo-out mono"></div>
+        <div class="demo-foot"><span class="demo-badge-out pill ok"></span><span class="grow"></span><a class="demo-open" href="#home">Open the toolbox</a></div>
+        <div class="demo-steps" aria-label="Demo scenes"></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <dl class="stat-strip">
+        <div><dt>Tools</dt><dd data-count="100">100</dd></div>
+        <div><dt>Categories</dt><dd data-count="9">9</dd></div>
+        <div><dt>Bytes uploaded</dt><dd>0</dd></div>
+        <div><dt>Accounts needed</dt><dd>0</dd></div>
+        <div><dt>Internet needed</dt><dd>None</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 2. Why: the problems it solves -->
+  <section class="lsec" id="why" aria-labelledby="whyH">
+    <div class="wrap">
+      <div class="sec-head"><span class="kicker">Why you need it</span><h2 id="whyH">The tools you use every day are quietly costing you.</h2><p>Developers search for the same small tools dozens of times a week. The usual answer is a random website. Here is what that really costs.</p></div>
+      <div class="why-grid">
+        <article class="why-card"><span class="why-ic bad"><i data-icon="shield"></i></span><h3>Your secrets travel to strangers</h3><p>Most online formatters and decoders send what you paste to their server. That JWT is a live login. That log line has customer emails. That .env file has your database password.</p><p class="fix"><i data-icon="check"></i>DevPocket runs every tool inside your browser tab. There is no server to send anything to.</p></article>
+        <article class="why-card"><span class="why-ic warn"><i data-icon="grid"></i></span><h3>Twelve tabs for twelve tiny jobs</h3><p>One site for JSON, another for Base64, another for cron, each with ads, cookie banners and pop ups. Finding the right one takes longer than the job.</p><p class="fix"><i data-icon="check"></i>One place, one shortcut (<kbd>Ctrl K</kbd>), and smart paste picks the tool for you.</p></article>
+        <article class="why-card"><span class="why-ic info"><i data-icon="wifi-off"></i></span><h3>No internet, no tools</h3><p>The flight has no Wi-Fi. The VPN just dropped. The client's network blocks everything. That is exactly when production breaks.</p><p class="fix"><i data-icon="check"></i>Open DevPocket once and it keeps working offline. Install it like an app if you like.</p></article>
+      </div>
+      <div class="compare" role="table" aria-label="Random online tools compared with DevPocket">
+        <div class="cmp-row cmp-head" role="row"><span role="columnheader"></span><span role="columnheader">Random online tools</span><span role="columnheader" class="us">DevPocket</span></div>
+        <div class="cmp-row" role="row"><span role="rowheader">Your input goes to a server</span><span role="cell" class="no">Often</span><span role="cell" class="yes">Never</span></div>
+        <div class="cmp-row" role="row"><span role="rowheader">Works without internet</span><span role="cell" class="no">No</span><span role="cell" class="yes">Yes</span></div>
+        <div class="cmp-row" role="row"><span role="rowheader">Ads, trackers, cookie banners</span><span role="cell" class="no">Usually</span><span role="cell" class="yes">None</span></div>
+        <div class="cmp-row" role="row"><span role="rowheader">Account or sign up</span><span role="cell" class="no">Sometimes</span><span role="cell" class="yes">Never</span></div>
+        <div class="cmp-row" role="row"><span role="rowheader">Explains the result in plain words</span><span role="cell" class="no">Rarely</span><span role="cell" class="yes">Every tool</span></div>
+        <div class="cmp-row" role="row"><span role="rowheader">Finds the right tool for you</span><span role="cell" class="no">No</span><span role="cell" class="yes">Smart paste</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. When: real moments, each with buttons into the tools -->
+  <section class="lsec alt" id="when" aria-labelledby="whenH">
+    <div class="wrap">
+      <div class="sec-head"><span class="kicker">When you'll reach for it</span><h2 id="whenH">The moments it saves you.</h2><p>Real situations from a developer's week. Each button opens the tool that handles it.</p></div>
+      <div class="when-grid">
+        <article class="when-card" data-cat="encode"><span class="when-time mono">2:07 AM</span><h3>Production says 401 and nobody knows why.</h3><p>Decode the token, see who it belongs to and whether it expired, without pasting a live session into a website.</p><div class="when-tools"><a class="tool-btn" data-tool="jwt"></a><a class="tool-btn" data-tool="timestamp"></a></div></article>
+        <article class="when-card" data-cat="time"><span class="when-time mono">Before release</span><h3>The job must run at 9:30 on weekdays. Does it?</h3><p>Read the cron line in plain words, see the next ten runs, and check what that is for the team in London.</p><div class="when-tools"><a class="tool-btn" data-tool="cron"></a><a class="tool-btn" data-tool="timezone"></a></div></article>
+        <article class="when-card" data-cat="text"><span class="when-time mono">Code review</span><h3>What actually changed in this config?</h3><p>Compare two versions word by word, or compare two API responses by meaning so reordered keys do not count.</p><div class="when-tools"><a class="tool-btn" data-tool="diff"></a><a class="tool-btn" data-tool="json-diff"></a></div></article>
+        <article class="when-card" data-cat="format"><span class="when-time mono">On a flight</span><h3>The API docs only show a curl command.</h3><p>Turn it into fetch, axios or Python code, and make the JSON response readable, all with no Wi-Fi.</p><div class="when-tools"><a class="tool-btn" data-tool="curl"></a><a class="tool-btn" data-tool="json"></a></div></article>
+        <article class="when-card" data-cat="text"><span class="when-time mono">Building a form</span><h3>Is this a valid PAN, GSTIN or PIN code?</h3><p>Test a pattern against real samples with every part explained in words, then copy it into your validator.</p><div class="when-tools"><a class="tool-btn" data-tool="regex"></a><a class="tool-btn" data-tool="json-schema"></a></div></article>
+        <article class="when-card" data-cat="design"><span class="when-time mono">Designing a screen</span><h3>Can people actually read this grey text?</h3><p>Check contrast against accessibility rules, get a passing colour that keeps your hue, and build a palette around it.</p><div class="when-tools"><a class="tool-btn" data-tool="contrast"></a><a class="tool-btn" data-tool="palette"></a></div></article>
+        <article class="when-card" data-cat="security"><span class="when-time mono">Security check</span><h3>Are our response headers safe?</h3><p>Paste the headers to see what is missing, which cookies lack flags, and build a Content Security Policy.</p><div class="when-tools"><a class="tool-btn" data-tool="http-headers"></a><a class="tool-btn" data-tool="csp"></a></div></article>
+        <article class="when-card" data-cat="security"><span class="when-time mono">Handing over</span><h3>A teammate needs the staging password.</h3><p>Lock it with a passphrase, send the result in chat, and share the passphrase on a call. Only they can open it.</p><div class="when-tools"><a class="tool-btn" data-tool="encrypt"></a><a class="tool-btn" data-tool="api-key"></a></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. How: three steps and a live try box -->
+  <section class="lsec" id="how" aria-labelledby="howH">
+    <div class="wrap">
+      <div class="sec-head"><span class="kicker">How it works</span><h2 id="howH">Paste. Read. Copy. That's it.</h2></div>
+      <ol class="steps3">
+        <li><span class="sn mono">1</span><div><h3>Open it once</h3><p>Bookmark the page or install it as an app. After the first visit every file is saved on your device.</p></div></li>
+        <li><span class="sn mono">2</span><div><h3>Paste anything</h3><p>A token, a timestamp, a colour, a cron line. Smart paste recognises it and opens the right tool, or press <kbd>Ctrl K</kbd> to search.</p></div></li>
+        <li><span class="sn mono">3</span><div><h3>Copy the answer</h3><p>Results update as you type, with a plain explanation of what you are looking at. One click copies it.</p></div></li>
+      </ol>
+      <div class="try" id="try">
+        <div class="try-head"><h3><i data-icon="zap"></i>Try it right here</h3><p>Paste something you'd normally Google a tool for. It stays on this page.</p></div>
+        <div class="pane try-pane">
+          <textarea class="code short" id="tryIn" spellcheck="false" aria-label="Paste anything to try smart paste" placeholder="Paste a JWT, JSON, timestamp, URL, UUID, colour, cron line or cURL command"></textarea>
+          <div class="try-samples"><span class="dim">Or try a sample:</span></div>
+          <div class="detect" id="tryOut"><div class="detect-none">Suggestions appear here as soon as you paste.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Tools: category buttons into the toolbox -->
+  <section class="lsec alt" id="tools" aria-labelledby="toolsH">
+    <div class="wrap">
+      <div class="sec-head"><span class="kicker">What's inside</span><h2 id="toolsH"><span data-total>100</span> tools in 9 categories.</h2><p>Pick a category to open it in the toolbox, or jump straight to one of the most used tools.</p></div>
+      <div class="popular"><span class="dim">Most used:</span>
+        <a class="tool-btn" data-tool="json"></a><a class="tool-btn" data-tool="jwt"></a><a class="tool-btn" data-tool="regex"></a><a class="tool-btn" data-tool="timestamp"></a><a class="tool-btn" data-tool="diff"></a><a class="tool-btn" data-tool="base64"></a><a class="tool-btn" data-tool="uuid"></a><a class="tool-btn" data-tool="color"></a>
+      </div>
+      <div class="cat-cards" data-cats></div>
+      <div class="center"><a class="btn xl primary" href="#home"><i data-icon="grid"></i>Browse all <span data-total>100</span> tools</a></div>
+    </div>
+  </section>
+
+  <!-- 6. FAQ -->
+  <section class="lsec" id="faq" aria-labelledby="faqH">
+    <div class="wrap faq-wrap">
+      <div class="sec-head left"><span class="kicker">FAQ</span><h2 id="faqH">Questions people ask first.</h2><p>Still unsure? Open any tool and read its “How and when to use” panel. Each one explains itself.</p><a class="btn" href="#home"><i data-icon="grid"></i>Open the toolbox</a></div>
+      <div class="faq">
+        <details open><summary>Is DevPocket really free?</summary><div><p>Yes. There is no paid plan, no trial and no account. It is a folder of plain web files, so anyone can host or copy it.</p></div></details>
+        <details><summary>Does anything I paste get sent anywhere?</summary><div><p>No. Every tool runs in JavaScript inside your browser tab. There is no backend, no analytics and no outside scripts. The status bar in the toolbox counts requests to other servers so you can see it stays at zero. You can also open your browser's network tab and watch.</p></div></details>
+        <details><summary>How does it work offline?</summary><div><p>When you open DevPocket from a website, a service worker saves every file on your device. After that the toolbox opens and works with no internet at all. You can also download the folder and open <code>index.html</code> straight from disk.</p></div></details>
+        <details><summary>Can I install it like an app?</summary><div><p>Yes. In Chrome or Edge, use the install icon in the address bar. On a phone, use “Add to Home screen”. It then opens in its own window, like any other app.</p></div></details>
+        <details><summary>Is it safe to use with company or customer data?</summary><div><p>That is what it is built for. Since nothing leaves your machine, it is safer than online tools that log what you paste. Still follow your company's rules, and remember that history is kept in your browser until you clear it.</p></div></details>
+        <details><summary>Where are my history and pins stored, and how do I clear them?</summary><div><p>In your browser's local storage, on this device only. Each tool has a History button with a Clear option, and the command palette (<kbd>Ctrl K</kbd>) has “Clear all history and drafts”. Passwords and secrets typed into the Security tools are never saved.</p></div></details>
+        <details><summary>Does the JWT Decoder check the signature?</summary><div><p>The decoder only reads the token, because checking a signature needs the secret or public key. The JWT Builder can verify HS256, HS384 and HS512 tokens if you give it the secret.</p></div></details>
+        <details><summary>Which browsers and devices does it work on?</summary><div><p>Any recent Chrome, Edge, Firefox or Safari, on Windows, macOS, Linux, Android and iOS. A few tools need newer features, such as Ed25519 keys, and say so clearly if your browser lacks them.</p></div></details>
+        <details><summary>I need a tool that isn't here. Can I add one?</summary><div><p>Yes. Each tool is one small JavaScript file. Add a file under <code>js/tools/</code>, list it in <code>js/manifest.js</code>, and it shows up with search, history and smart paste. <code>docs/ARCHITECTURE.md</code> walks through an example.</p></div></details>
+        <details><summary>How is this different from my editor's extensions?</summary><div><p>Extensions are great inside your editor. DevPocket is for the moments you're not in it: reading a log in the browser, helping in a chat, on a borrowed laptop, or on a machine where you can't install anything.</p></div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Final call to action -->
+  <section class="lcta" aria-labelledby="ctaH">
+    <div class="wrap lcta-in">
+      <div><h2 id="ctaH">Your toolbox is ready. No sign up.</h2><p>Open it now, pin your favourite tools, and stop pasting secrets into strangers' websites.</p></div>
+      <div class="hero-cta"><a class="btn xl primary" href="#home"><i data-icon="grid"></i>Open the toolbox</a><a class="btn xl" href="#faq"><i data-icon="help"></i>Read the FAQ</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="lfoot">
+  <div class="wrap lfoot-in">
+    <span class="lbrand"><span class="brand-mark">{/}</span><span class="brand-name">dev<b>/</b>pocket</span></span>
+    <span class="dim">No cookies, no tracking, no server. Built to work offline.</span>
+    <span class="grow"></span>
+    <a href="#home">Toolbox</a><a href="#faq">FAQ</a><a href="#top">Back to top</a>
+  </div>
+</footer>
+<div id="loadError" class="wrap"></div>
+</div>
+
+<!-- ============ Toolbox view ============ -->
+<div id="appView" hidden>
+<div class="app">
+  <aside class="side" id="side" aria-label="Tools">
+    <button class="brand" type="button" data-home aria-label="DevPocket home">
+      <span class="brand-mark">{/}</span>
+      <span class="brand-name">dev<b>/</b>pocket<span class="brand-sub">Offline developer toolbox</span></span>
+    </button>
+    <div class="side-search">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="sideFilter" type="search" placeholder="Filter tools" autocomplete="off" aria-label="Filter tools">
+      <kbd>/</kbd>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot">
+      <span class="line"><i class="net-dot"></i><span id="sideNet">Ready for offline use</span></span>
+      <span>Everything runs in this tab. Nothing is uploaded.</span>
+      <a class="side-link" href="#faq">Why DevPocket? Read the FAQ</a>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <div class="main">
+    <header class="top">
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open tool list">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="crumb" id="crumb"></div>
+      <a class="icon-btn" href="#welcome" title="About DevPocket" aria-label="About DevPocket">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      </a>
+      <button class="palette-btn" id="paletteBtn" type="button" aria-label="Search tools and commands">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span class="pb-label">Jump to a tool</span>
+        <kbd data-kbd-mod="MOD K">Ctrl K</kbd>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch theme"></button>
+    </header>
+
+    <main id="view" tabindex="-1">
+      <div class="empty pad">Loading 100 tools…</div>
+    </main>
+
+    <footer class="status">
+      <span><i class="net-dot"></i><span id="netText">Online</span></span>
+      <span id="privacy"></span>
+      <span id="swText">Works offline while open</span>
+      <span class="shortcuts">
+        <span><kbd data-kbd-mod="MOD K">Ctrl K</kbd> tools</span>
+        <span><kbd data-kbd-mod="MOD Enter">Ctrl Enter</kbd> run</span>
+        <span><kbd data-kbd-mod="MOD Shift C">Ctrl Shift C</kbd> copy result</span>
+        <span><kbd>/</kbd> filter</span>
+      </span>
+    </footer>
+  </div>
+</div>
+</div>
+
+<div class="palette" id="palette" hidden>
+  <div class="palette-box" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="palette-in">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="paletteInput" type="text" placeholder="Type a tool or command, like jwt, cron, theme" autocomplete="off" aria-label="Search commands">
+    </div>
+    <div class="palette-list" id="paletteList" role="listbox"></div>
+    <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/manifest.js"></script>
+</body>
+</html>

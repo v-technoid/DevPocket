@@ -1,0 +1,16 @@
+/* npm, pnpm and yarn cheat sheet */
+DP.cheatsheet({
+  id: "npm", icon: "npm", name: "npm, pnpm & yarn", short: "package manager commands", hint: "outdated",
+  desc: "Side by side package manager commands: install, update, audit, run scripts, workspaces and clean ups.",
+  keywords: "npm pnpm yarn bun package manager install update audit scripts workspace node cheat sheet",
+  explain: "<p>JavaScript projects use npm, pnpm, yarn or bun, and the commands are almost the same but not quite. Check which lockfile the project has (<code>package-lock.json</code>, <code>pnpm-lock.yaml</code>, <code>yarn.lock</code>, <code>bun.lockb</code>) and stick to that tool.</p><p>Search by task like <b>outdated</b>, <b>why</b> or <b>clean</b>.</p>",
+  sections: [
+    ["Install", [["npm ci", "Clean install exactly from the lockfile. Use in CI"], ["pnpm install --frozen-lockfile", "pnpm version of npm ci"], ["yarn install --immutable", "Yarn 2+ version of npm ci"], ["npm i <pkg>", "Add a dependency"], ["npm i -D <pkg>", "Add a dev dependency"], ["pnpm add <pkg> / yarn add <pkg>", "Add a dependency"], ["npm i <pkg>@<version>", "Install an exact version"], ["npm uninstall <pkg>", "Remove a package"]]],
+    ["Update and inspect", [["npm outdated", "Which packages have newer versions"], ["npm update", "Update within the ranges in package.json"], ["npx npm-check-updates -u", "Bump ranges to the latest versions, then install"], ["pnpm up --latest", "Update everything to latest (pnpm)"], ["npm ls <pkg>", "Where a package is in the tree"], ["npm explain <pkg>", "Why a package is installed"], ["pnpm why <pkg> / yarn why <pkg>", "Why a package is installed"], ["npm view <pkg> versions", "Every published version"]]],
+    ["Security", [["npm audit", "Known vulnerabilities in your dependencies"], ["npm audit fix", "Apply safe fixes"], ["pnpm audit", "Same for pnpm"], ["npm pkg set overrides.<pkg>=<version>", "Force a transitive dependency version"]]],
+    ["Scripts and running", [["npm run <script>", "Run a script from package.json"], ["npm run", "List the scripts"], ["npx <tool>", "Run a package without installing it globally"], ["pnpm dlx <tool> / yarn dlx <tool>", "Same as npx"], ["npm run build -- --watch", "Pass extra flags to the script"], ["npm test", "Run the test script"]]],
+    ["Workspaces and monorepos", [["npm run build -w <workspace>", "Run a script in one workspace"], ["pnpm -r run build", "Run in every workspace"], ["pnpm --filter <pkg> dev", "Run in one package"], ["yarn workspaces foreach run build", "Run in every workspace (Yarn 2+)"]]],
+    ["Clean up and fix", [["rm -rf node_modules && npm ci", "The classic “turn it off and on again”"], ["npm cache verify", "Check and tidy the npm cache"], ["pnpm store prune", "Remove unused packages from the pnpm store"], ["npm dedupe", "Flatten duplicate packages"], ["corepack enable", "Use the package manager version pinned in package.json"], ["npm config get registry", "Which registry you install from"]]],
+    ["Publish", [["npm version patch", "Bump the version and tag it"], ["npm publish --access public", "Publish a scoped package publicly"], ["npm pack --dry-run", "See exactly which files would be published"]]]
+  ]
+});

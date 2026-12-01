@@ -1,0 +1,13 @@
+{
+  "name": "DevPocket",
+  "short_name": "DevPocket",
+  "description": "100 developer tools that run in your browser and work offline.",
+  "start_url": "./#home",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0D1015",
+  "theme_color": "#C2410C",
+  "icons": [
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
