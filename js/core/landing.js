@@ -134,12 +134,49 @@
   }
 
   /* ---------- boot ---------- */
+
+  /* Footer: sites from the same maker. On mouse or keyboard focus a preview card opens above the link.
+     The preview image loads only on first open, so the landing page itself makes no outside requests. */
+  function makerLinks() {
+    const fine = window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches;
+    $$(".maker-item").forEach((item) => {
+      const link = $(".maker-link", item), pop = $(".maker-pop", item), img = $("img", item);
+      let timer = 0;
+      function place() {
+        item.style.setProperty("--shift", "0px");
+        const r = pop.getBoundingClientRect(), pad = 12;
+        let shift = 0;
+        if (r.left < pad) shift = pad - r.left;
+        else if (r.right > innerWidth - pad) shift = innerWidth - pad - r.right;
+        item.style.setProperty("--shift", Math.round(shift) + "px");
+      }
+      function open() {
+        if (!fine) return;
+        clearTimeout(timer);
+        if (!img.getAttribute("src")) {
+          img.addEventListener("load", () => img.classList.add("ok"), { once: true });
+          img.src = link.dataset.preview;
+        }
+        $$(".maker-item.open").forEach((x) => x !== item && x.classList.remove("open"));
+        item.classList.add("open");
+        place();
+      }
+      function close() { timer = setTimeout(() => item.classList.remove("open"), 80); }
+      item.addEventListener("pointerenter", open);
+      item.addEventListener("pointerleave", close);
+      link.addEventListener("focus", open);
+      link.addEventListener("blur", close);
+      link.addEventListener("keydown", (e) => { if (e.key === "Escape") item.classList.remove("open"); });
+    });
+  }
+
   const boot = function () {
     paintTheme();
     document.addEventListener("dp:theme", paintTheme);
     $("#lThemeBtn").addEventListener("click", () => { const n = eff() === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = n; u.store.set("theme", n); paintTheme(); document.dispatchEvent(new CustomEvent("dp:theme")); });
     try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { paintTheme(); document.dispatchEvent(new CustomEvent("dp:theme")); }); } catch (e) {}
     $$("[data-icon]").forEach((el) => { el.outerHTML = DP.icon(el.dataset.icon); });
+    makerLinks();
     $$("[data-total]").forEach((el) => (el.textContent = DP.tools.length));
     $$(".tool-btn[data-tool]").forEach((a) => { const t = DP.byId(a.dataset.tool); if (!t) { a.remove(); return; } a.href = toolUrl(t.id); a.target = "_self"; a.dataset.cat = t.cat; a.innerHTML = `<span class="ti">${DP.icon(t.icon)}</span><span>${esc(t.name)}</span>`; a.title = t.desc; });
     $("[data-cats]").innerHTML = DP.cats.map((c) => { const list = DP.toolsIn(c.id); return `<a class="cat-card" href="${u.appHref("c-" + c.id)}" target="_self" data-cat="${c.id}"><span class="ti lg">${DP.icon(c.icon)}</span><span class="cc-words"><b>${esc(c.name)}</b><span class="dim">${esc(c.blurb)}</span><span class="cc-ex">${list.slice(0, 4).map((t) => esc(t.name)).join(" · ")}</span></span><span class="cc-count mono">${list.length}</span>${DP.icon("arrow-right", "cc-go")}</a>`; }).join("");

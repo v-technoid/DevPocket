@@ -1,7 +1,8 @@
 # DevPocket
 
 100 developer tools that run entirely in your browser and keep working with no internet.
-No server, no accounts, no tracking. Your tokens, logs and configs never leave your machine.
+No server, no accounts, no cookies. Your tokens, logs and configs never leave your machine.
+The live site counts anonymous page visits with Vercel Web Analytics and Speed Insights (see below); tool input is never sent.
 
 ## Run it
 
@@ -65,6 +66,21 @@ vercel --prod   # puts it live
 | `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy` | Standard hardening. No camera, microphone or location access, no referrer sent to other sites. |
 
 When you change any file, bump `VERSION` in `js/manifest.js` so the offline cache refreshes for everyone.
+
+## Analytics, speed and search
+
+**Vercel Web Analytics and Speed Insights.** `js/insights.js` loads both, only on the live https site. Turn them on once in the Vercel dashboard: open the project, then **Analytics → Enable** and **Speed Insights → Enable**, and redeploy. Each view is reported as a readable path, so the dashboard shows which tools people use:
+
+| View | Path in the dashboard |
+| --- | --- |
+| Landing page | `/` |
+| Toolbox home | `/home` |
+| A category | `/c/security` |
+| A tool | `/tools/jwt` |
+
+No cookies, nothing typed into a tool is sent, and page views are skipped when the browser sends Do Not Track or Global Privacy Control.
+
+**Google Search Console.** `sitemap.xml` and `robots.txt` are at the site root, and `index.html` has a canonical link, Open Graph and Twitter preview tags (image: `assets/og-image.png`, rebuilt with `node scripts/build-og.js`) and WebApplication structured data. If the address ever changes from `https://devpocket-ivory.vercel.app/`, update it in `index.html`, `sitemap.xml` and `robots.txt`.
 
 ## Addresses
 

@@ -64,7 +64,7 @@
   const closeDrawer = () => { $("#side").classList.remove("open"); $("#scrim").classList.remove("show"); };
 
   function leave() { leaveFns.forEach((f) => { try { f(); } catch (e) {} }); leaveFns = []; }
-  function setHash(h) { if (!h) h = "home"; try { history.replaceState(null, "", h ? "#" + h : location.pathname + location.search); } catch (e) {} }
+  function setHash(h) { if (!h) h = "home"; try { history.replaceState(null, "", h ? "#" + h : location.pathname + location.search); } catch (e) {} if (DP.report) DP.report(h, false); }
 
   /* ---------- home ---------- */
   app.home = function (cat) {

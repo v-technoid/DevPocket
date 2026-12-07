@@ -2,7 +2,7 @@
 
 ## Goals that shape the design
 
-1. **Zero network.** Every byte the app needs ships in this folder. No CDN, no API, no analytics.
+1. **Zero network for your data.** Every byte the app needs ships in this folder. No CDN, no API. On the live Vercel site, `js/insights.js` adds cookieless page view counts and speed metrics; it never sees tool input and does nothing when opened from disk.
 2. **No build step.** Plain HTML, CSS and JavaScript. Open the folder and it runs, even from `file://`.
 3. **One file per tool.** Adding or removing a tool never touches another tool.
 4. **One list of files.** `js/manifest.js` is the only place that lists what to load and what to cache.
@@ -14,6 +14,7 @@ devpocket/
 ├── index.html              The only page: landing view (hero, why, when, how, tools, FAQ) and toolbox view
 ├── sw.js                   Service worker, caches everything for offline use
 ├── vercel.json             Hosting config: security headers, cache rules, old link redirects
+├── sitemap.xml, robots.txt For Google Search Console
 ├── .vercelignore           Files left out of the deploy (docs, scripts, README)
 ├── manifest.webmanifest    Lets browsers install it as an app
 ├── assets/
@@ -28,6 +29,7 @@ devpocket/
 │   └── tools.css           Tool screens and every tool widget
 ├── js/
 │   ├── theme-boot.js       Applies the saved theme before first paint (in <head>)
+│   ├── insights.js         Vercel Web Analytics and Speed Insights (live site only)
 │   ├── manifest.js         File list and script loader for both pages (shared with sw.js)
 │   ├── core/
 │   │   ├── dp.js           Namespace, registry, helpers (storage, clipboard, encoding, colour, diff, MD5)
@@ -55,6 +57,7 @@ devpocket/
 │       └── reference/      _cheatsheet (shared renderer), git, docker, linux, keycode,
 │                           kubectl, vim, sqlref, npm, ascii
 ├── scripts/build-icons.js  Rebuilds js/core/icons.js from the Lucide icon package
+├── scripts/build-og.js     Renders scripts/og-image.html to assets/og-image.png (link preview image)
 ├── vendor/                 js-yaml and qrcode-generator, unmodified
 └── docs/ARCHITECTURE.md    This file
 ```

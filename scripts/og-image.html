@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- Source for assets/og-image.png (the link preview image). Rebuild with: node scripts/build-og.js -->
+<html><head><meta charset="utf-8"><style>
+@font-face { font-family: JB; src: url(../assets/fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2"); font-weight: 100 800; }
+@font-face { font-family: Plex; src: url(../assets/fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2"); font-weight: 500; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1200px; height: 630px; }
+body { background: #0D1015; color: #E6EAF0; font-family: Plex, sans-serif; position: relative; overflow: hidden; }
+.grid { position: absolute; inset: 0; background-image: linear-gradient(#ffffff0d 1px, transparent 1px), linear-gradient(90deg, #ffffff0d 1px, transparent 1px); background-size: 40px 40px; mask-image: radial-gradient(ellipse at 70% 30%, #000 25%, transparent 75%); }
+.glow { position: absolute; width: 900px; height: 600px; right: -260px; top: -300px; background: radial-gradient(closest-side, #FF8A3D44, transparent); }
+.glow.b { left: -300px; bottom: -380px; top: auto; right: auto; background: radial-gradient(closest-side, #7AA7FF2e, transparent); }
+.wrap { position: relative; padding: 70px 76px; height: 100%; display: flex; flex-direction: column; }
+.brand { display: flex; align-items: center; gap: 16px; font-family: JB; font-weight: 700; font-size: 30px; letter-spacing: -0.04em; }
+.mark { width: 58px; height: 58px; border-radius: 16px; background: #E6EAF0; color: #0D1015; display: grid; place-items: center; font-weight: 800; font-size: 22px; position: relative; }
+.mark::after { content: ""; position: absolute; right: 7px; bottom: 7px; width: 10px; height: 10px; border-radius: 50%; background: #FF8A3D; }
+.brand b { color: #FF8A3D; }
+h1 { font-family: JB; font-weight: 780; font-size: 76px; line-height: 1.02; letter-spacing: -0.055em; margin-top: 54px; }
+h1 em { font-style: normal; color: #FF8A3D; }
+p { margin-top: 22px; font-size: 27px; color: #9AA4B2; }
+.chips { margin-top: auto; display: flex; gap: 12px; flex-wrap: wrap; }
+.chip { font-family: JB; font-size: 20px; padding: 10px 16px; border-radius: 999px; border: 1px solid #2A3240; background: #141820; color: #E6EAF0; display: flex; gap: 9px; align-items: center; }
+.chip i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.badge { position: absolute; right: 76px; top: 76px; font-family: JB; font-size: 20px; color: #69D17C; border: 1px solid #69D17C55; background: #69D17C14; padding: 9px 16px; border-radius: 999px; display: flex; gap: 10px; align-items: center; }
+.badge i { width: 10px; height: 10px; border-radius: 50%; background: #69D17C; }
+</style></head><body>
+<div class="grid"></div><div class="glow"></div><div class="glow b"></div>
+<div class="wrap">
+  <div class="brand"><span class="mark">{/}</span><span>dev<b>/</b>pocket</span></div>
+  <h1>100 developer tools.<br><em>One private tab.</em></h1>
+  <p>Free, no sign up, nothing leaves your browser, works offline.</p>
+  <div class="chips">
+    <span class="chip" style="--c:#7AA7FF"><i></i>JSON Formatter</span>
+    <span class="chip" style="--c:#A98BFF"><i></i>JWT Decoder</span>
+    <span class="chip" style="--c:#FF7EA8"><i></i>Regex Tester</span>
+    <span class="chip" style="--c:#4FD1C0"><i></i>Cron Explainer</span>
+    <span class="chip" style="--c:#FF8A8F"><i></i>Text Encryptor</span>
+    <span class="chip" style="--c:#E08BF2"><i></i>Contrast Checker</span>
+  </div>
+</div>
+<div class="badge"><i></i>works offline</div>
+</body></html>

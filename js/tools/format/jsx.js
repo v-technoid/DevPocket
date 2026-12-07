@@ -28,6 +28,7 @@
     const tag = node.localName === node.nodeName.toLowerCase() ? node.localName : node.nodeName;
     const attrs = Array.from(node.attributes).map((a) => {
       let name = a.name.toLowerCase(), v = a.value;
+      if (name.startsWith("data-dp-on")) name = name.slice(8); // renamed before parsing, see run()
       if (name === "style") return `style=${styleObj(v)}`;
       if (EVENTS[name]) return `${EVENTS[name]}={() => { ${v.trim().replace(/;$/, "")} }}`;
       if (BOOL.has(name) && (v === "" || v === name)) return MAP[name] || camel(name);
@@ -57,8 +58,11 @@
         { id: "comp", type: "text", label: "Name", value: "Card", placeholder: "Component" }
       ],
       run(src, o) {
+        // Event attributes (onclick and friends) are renamed before parsing, so the browser never treats
+        // them as live handlers; conv() turns them back into onClick and so on.
+        const safe = src.trim().replace(/<[a-z][^>]*>/gi, (tag) => tag.replace(/(\s)on([a-z]+)(\s*=)/gi, "$1data-dp-on$2$3"));
         const tpl = document.createElement("template");
-        tpl.innerHTML = src.trim();
+        tpl.innerHTML = safe;
         const ind = " ".repeat(+o.indent);
         const roots = Array.from(tpl.content.childNodes).filter((n) => !(n.nodeType === 3 && !n.nodeValue.trim()));
         const base = o.wrap ? 2 : 0;

@@ -4,7 +4,7 @@
    To add a tool: create js/tools/<category>/<name>.js and add its path to TOOLS. */
 (function (root) {
   "use strict";
-  var VERSION = "3.1.0";
+  var VERSION = "3.2.0";
 
   var CSS = ["css/tokens.css", "css/base.css", "css/layout.css", "css/home.css", "css/tools.css", "css/landing.css"];
   var VENDOR = ["vendor/js-yaml.min.js", "vendor/qrcode.js"];
@@ -49,7 +49,7 @@
     "js/tools/reference/vim.js", "js/tools/reference/sqlref.js", "js/tools/reference/npm.js", "js/tools/reference/ascii.js"
   ];
   var SHELL = ["js/core/home.js", "js/core/app.js", "js/core/landing.js", "js/core/router.js"];
-  var ASSETS = ["index.html", "manifest.webmanifest", "assets/icon.svg", "js/manifest.js", "js/theme-boot.js",
+  var ASSETS = ["index.html", "manifest.webmanifest", "assets/icon.svg", "js/manifest.js", "js/theme-boot.js", "js/insights.js",
     "assets/fonts/jetbrains-mono-latin-wght-normal.woff2", "assets/fonts/ibm-plex-sans-latin-400-normal.woff2",
     "assets/fonts/ibm-plex-sans-latin-500-normal.woff2", "assets/fonts/ibm-plex-sans-latin-600-normal.woff2"];
 

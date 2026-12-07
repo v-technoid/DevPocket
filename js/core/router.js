@@ -12,6 +12,21 @@
   const isLanding = (h) => h === "" || h === "welcome" || h === "top" || SECTIONS.includes(h);
   const hashNow = () => (location.hash || "").replace(/^#/, "");
 
+  /* A readable path for analytics: /, /home, /c/format, /tools/jwt (sections of the landing count as /). */
+  let lastPath = null;
+  function report(h, land) {
+    let path = "/", route = "/";
+    if (!land) {
+      if (DP.byId(h)) { path = "/tools/" + h; route = "/tools/[tool]"; }
+      else if (/^c-/.test(h) && DP.catById(h.slice(2))) { path = "/c/" + h.slice(2); route = "/c/[category]"; }
+      else { path = "/home"; route = "/home"; }
+    }
+    if (path === lastPath) return;
+    lastPath = path;
+    try { window.dpInsights && window.dpInsights.page(path, route); } catch (e) {}
+  }
+  DP.report = report;
+
   function render(h) {
     const land = isLanding(h), switched = current === null || isLanding(current) !== land;
     current = h;
@@ -32,6 +47,7 @@
       else DP.app.home();
       if (switched) window.scrollTo({ top: 0, behavior: "instant" });
     }
+    report(h, land);
   }
 
   /* Go somewhere and add a history entry, so the back button works. */

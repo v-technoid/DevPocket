@@ -3,9 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DevPocket</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="100 everyday developer tools in one browser tab. Private, free and they keep working offline.">
+<title>DevPocket: 100 free developer tools that work offline</title>
+<meta name="description" content="JSON formatter, JWT decoder, regex tester, cron explainer and 96 more developer tools in one tab. Free, no sign up, nothing leaves your browser, and it works offline.">
+<link rel="canonical" href="https://devpocket-ivory.vercel.app/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DevPocket">
+<meta property="og:url" content="https://devpocket-ivory.vercel.app/">
+<meta property="og:title" content="DevPocket: 100 free developer tools that work offline">
+<meta property="og:description" content="JSON formatter, JWT decoder, regex tester, cron explainer and 96 more developer tools in one tab. Free, no sign up, nothing leaves your browser, and it works offline.">
+<meta property="og:image" content="https://devpocket-ivory.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DevPocket: 100 developer tools in one private tab, works offline">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DevPocket: 100 free developer tools that work offline">
+<meta name="twitter:description" content="JSON formatter, JWT decoder, regex tester, cron explainer and 96 more developer tools in one tab. Free, no sign up, nothing leaves your browser, and it works offline.">
+<meta name="twitter:image" content="https://devpocket-ivory.vercel.app/assets/og-image.png">
+<!-- Search Console: paste the verification meta tag from Google here, for example
+<meta name="google-site-verification" content="YOUR_CODE"> -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "DevPocket", "url": "https://devpocket-ivory.vercel.app/", "description": "JSON formatter, JWT decoder, regex tester, cron explainer and 96 more developer tools in one tab. Free, no sign up, nothing leaves your browser, and it works offline.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (runs in the browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "image": "https://devpocket-ivory.vercel.app/assets/og-image.png", "featureList": ["JSON formatter and validator", "JWT decoder and builder", "Regex tester", "Cron expression explainer", "Base64 and URL encoders", "UUID, password and hash generators", "Text diff checker", "Timestamp and time zone converters", "Colour, contrast and gradient tools", "Works offline as a PWA"]}</script>
 <meta name="theme-color" content="#F4F5F8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0D1015" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
@@ -18,6 +35,7 @@
 <link rel="stylesheet" href="css/tools.css">
 <link rel="stylesheet" href="css/landing.css">
 <script src="js/theme-boot.js"></script>
+<script src="js/insights.js"></script>
 </head>
 <body class="landing">
 <!-- One page, two views. js/core/router.js shows one at a time based on the URL hash.
@@ -70,7 +88,7 @@
       <dl class="stat-strip">
         <div><dt>Tools</dt><dd data-count="100">100</dd></div>
         <div><dt>Categories</dt><dd data-count="9">9</dd></div>
-        <div><dt>Bytes uploaded</dt><dd>0</dd></div>
+        <div><dt>Your input uploaded</dt><dd>0 bytes</dd></div>
         <div><dt>Accounts needed</dt><dd>0</dd></div>
         <div><dt>Internet needed</dt><dd>None</dd></div>
       </dl>
@@ -90,7 +108,7 @@
         <div class="cmp-row cmp-head" role="row"><span role="columnheader"></span><span role="columnheader">Random online tools</span><span role="columnheader" class="us">DevPocket</span></div>
         <div class="cmp-row" role="row"><span role="rowheader">Your input goes to a server</span><span role="cell" class="no">Often</span><span role="cell" class="yes">Never</span></div>
         <div class="cmp-row" role="row"><span role="rowheader">Works without internet</span><span role="cell" class="no">No</span><span role="cell" class="yes">Yes</span></div>
-        <div class="cmp-row" role="row"><span role="rowheader">Ads, trackers, cookie banners</span><span role="cell" class="no">Usually</span><span role="cell" class="yes">None</span></div>
+        <div class="cmp-row" role="row"><span role="rowheader">Ads, cookies, cookie banners</span><span role="cell" class="no">Usually</span><span role="cell" class="yes">None</span></div>
         <div class="cmp-row" role="row"><span role="rowheader">Account or sign up</span><span role="cell" class="no">Sometimes</span><span role="cell" class="yes">Never</span></div>
         <div class="cmp-row" role="row"><span role="rowheader">Explains the result in plain words</span><span role="cell" class="no">Rarely</span><span role="cell" class="yes">Every tool</span></div>
         <div class="cmp-row" role="row"><span role="rowheader">Finds the right tool for you</span><span role="cell" class="no">No</span><span role="cell" class="yes">Smart paste</span></div>
@@ -153,7 +171,7 @@
       <div class="sec-head left"><span class="kicker">FAQ</span><h2 id="faqH">Questions people ask first.</h2><p>Still unsure? Open any tool and read its “How and when to use” panel. Each one explains itself.</p><a class="btn" href="#home"><i data-icon="grid"></i>Open the toolbox</a></div>
       <div class="faq">
         <details open><summary>Is DevPocket really free?</summary><div><p>Yes. There is no paid plan, no trial and no account. It is a folder of plain web files, so anyone can host or copy it.</p></div></details>
-        <details><summary>Does anything I paste get sent anywhere?</summary><div><p>No. Every tool runs in JavaScript inside your browser tab. There is no backend, no analytics and no outside scripts. The status bar in the toolbox counts requests to other servers so you can see it stays at zero. You can also open your browser's network tab and watch.</p></div></details>
+        <details><summary>Does anything I paste get sent anywhere?</summary><div><p>No. Every tool runs in JavaScript inside your browser tab, and there is no backend that could receive your input. You can open your browser's network tab and watch: nothing you type or paste ever leaves the page.</p><p>On the live site, the only thing sent is an anonymous visit count (Vercel Web Analytics) and page speed numbers (Vercel Speed Insights). They record which page was opened, like <code>/tools/jwt</code>, plus country and device type. They use no cookies, never see tool input, and switch off when your browser sends Do Not Track. Opened from disk, nothing is sent at all.</p></div></details>
         <details><summary>How does it work offline?</summary><div><p>When you open DevPocket from a website, a service worker saves every file on your device. After that the toolbox opens and works with no internet at all. You can also download the folder and open <code>index.html</code> straight from disk.</p></div></details>
         <details><summary>Can I install it like an app?</summary><div><p>Yes. In Chrome or Edge, use the install icon in the address bar. On a phone, use “Add to Home screen”. It then opens in its own window, like any other app.</p></div></details>
         <details><summary>Is it safe to use with company or customer data?</summary><div><p>That is what it is built for. Since nothing leaves your machine, it is safer than online tools that log what you paste. Still follow your company's rules, and remember that history is kept in your browser until you clear it.</p></div></details>
@@ -176,9 +194,58 @@
 </main>
 
 <footer class="lfoot">
+  <section class="wrap maker" aria-labelledby="makerH">
+    <h2 id="makerH" class="maker-h"><span class="kicker">From the same maker</span>More free tools that respect your privacy</h2>
+    <ul class="maker-list">
+      <li class="maker-item" style="--m:#3ECF9B">
+        <a class="maker-link" href="https://chalkline.in/" target="_blank" rel="noopener" data-preview="https://chalkline.in/assets/og-image.png" aria-describedby="mk-chalkline">
+          <span class="maker-ic" aria-hidden="true">C</span>
+          <span class="maker-words"><b>Chalkline</b><small>chalkline.in</small></span>
+          <span class="maker-go" aria-hidden="true"><i data-icon="external"></i></span>
+        </a>
+        <div class="maker-pop" id="mk-chalkline" role="tooltip">
+          <span class="maker-shot" data-name="Chalkline"><img alt="" width="1200" height="630" decoding="async"></span>
+          <span class="maker-pop-words"><b>Chalkline</b><span>Free flowchart maker and online whiteboard. Works offline, no sign up, with live collaboration.</span><small>chalkline.in</small></span>
+        </div>
+      </li>
+      <li class="maker-item" style="--m:#B794F6">
+        <a class="maker-link" href="https://corpusnetworth.in/" target="_blank" rel="noopener" data-preview="https://corpusnetworth.in/assets/og-image.png" aria-describedby="mk-corpusnetworth">
+          <span class="maker-ic" aria-hidden="true">₹</span>
+          <span class="maker-words"><b>CO₹PU$</b><small>corpusnetworth.in</small></span>
+          <span class="maker-go" aria-hidden="true"><i data-icon="external"></i></span>
+        </a>
+        <div class="maker-pop" id="mk-corpusnetworth" role="tooltip">
+          <span class="maker-shot" data-name="CO₹PU$"><img alt="" width="1200" height="630" decoding="async"></span>
+          <span class="maker-pop-words"><b>CO₹PU$</b><span>Private net worth tracker and tax calculator for India, the US, UK and more. Runs in your browser.</span><small>corpusnetworth.in</small></span>
+        </div>
+      </li>
+      <li class="maker-item" style="--m:#7C83FF">
+        <a class="maker-link" href="https://coderstatscard.vercel.app/" target="_blank" rel="noopener" data-preview="https://coderstatscard.vercel.app/og.png" aria-describedby="mk-coderstatscard">
+          <span class="maker-ic" aria-hidden="true">S</span>
+          <span class="maker-words"><b>Coder Stats Card</b><small>coderstatscard.vercel.app</small></span>
+          <span class="maker-go" aria-hidden="true"><i data-icon="external"></i></span>
+        </a>
+        <div class="maker-pop" id="mk-coderstatscard" role="tooltip">
+          <span class="maker-shot" data-name="Coder Stats Card"><img alt="" width="1200" height="630" decoding="async"></span>
+          <span class="maker-pop-words"><b>Coder Stats Card</b><span>GitHub README stats cards for LeetCode, Codeforces and 11 more coding platforms. Free and open source.</span><small>coderstatscard.vercel.app</small></span>
+        </div>
+      </li>
+      <li class="maker-item" style="--m:#FF5A6A">
+        <a class="maker-link" href="https://recnook.vercel.app/" target="_blank" rel="noopener" data-preview="https://recnook.vercel.app/asset/og-image.png" aria-describedby="mk-recnook">
+          <span class="maker-ic" aria-hidden="true">R</span>
+          <span class="maker-words"><b>Recnook</b><small>recnook.vercel.app</small></span>
+          <span class="maker-go" aria-hidden="true"><i data-icon="external"></i></span>
+        </a>
+        <div class="maker-pop" id="mk-recnook" role="tooltip">
+          <span class="maker-shot" data-name="Recnook"><img alt="" width="1200" height="630" decoding="async"></span>
+          <span class="maker-pop-words"><b>Recnook</b><span>Free screen recorder and editor in the browser. Record, trim, blur and export with no watermark.</span><small>recnook.vercel.app</small></span>
+        </div>
+      </li>
+    </ul>
+  </section>
   <div class="wrap lfoot-in">
     <span class="lbrand"><span class="brand-mark">{/}</span><span class="brand-name">dev<b>/</b>pocket</span></span>
-    <span class="dim">No cookies, no tracking, no server. Built to work offline.</span>
+    <span class="dim">No cookies, no sign up, no server. Built to work offline.</span>
     <span class="grow"></span>
     <a href="#home">Toolbox</a><a href="#faq">FAQ</a><a href="#top">Back to top</a>
   </div>
