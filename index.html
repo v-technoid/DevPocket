@@ -20,8 +20,7 @@
 <meta name="twitter:title" content="DevPocket: 100 free developer tools that work offline">
 <meta name="twitter:description" content="JSON formatter, JWT decoder, regex tester, cron explainer and 96 more developer tools in one tab. Free, no sign up, nothing leaves your browser, and it works offline.">
 <meta name="twitter:image" content="https://devpocket-ivory.vercel.app/assets/og-image.png">
-<!-- Search Console: paste the verification meta tag from Google here, for example
-<meta name="google-site-verification" content="YOUR_CODE"> -->
+<meta name="google-site-verification" content="cFV3uS6pG3Lb2YZyV-C8hld0H2gWHJYtIBy7OKsw2Ts">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "DevPocket", "url": "https://devpocket-ivory.vercel.app/", "description": "JSON formatter, JWT decoder, regex tester, cron explainer and 96 more developer tools in one tab. Free, no sign up, nothing leaves your browser, and it works offline.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any (runs in the browser)", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "image": "https://devpocket-ivory.vercel.app/assets/og-image.png", "featureList": ["JSON formatter and validator", "JWT decoder and builder", "Regex tester", "Cron expression explainer", "Base64 and URL encoders", "UUID, password and hash generators", "Text diff checker", "Timestamp and time zone converters", "Colour, contrast and gradient tools", "Works offline as a PWA"]}</script>
 <meta name="theme-color" content="#F4F5F8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0D1015" media="(prefers-color-scheme: dark)">
@@ -142,7 +141,7 @@
         <li><span class="sn mono">2</span><div><h3>Paste anything</h3><p>A token, a timestamp, a colour, a cron line. Smart paste recognises it and opens the right tool, or press <kbd>Ctrl K</kbd> to search.</p></div></li>
         <li><span class="sn mono">3</span><div><h3>Copy the answer</h3><p>Results update as you type, with a plain explanation of what you are looking at. One click copies it.</p></div></li>
       </ol>
-      <div class="try" id="try">
+      <div class="try" id="try" data-clarity-mask="True">
         <div class="try-head"><h3><i data-icon="zap"></i>Try it right here</h3><p>Paste something you'd normally Google a tool for. It stays on this page.</p></div>
         <div class="pane try-pane">
           <textarea class="code short" id="tryIn" spellcheck="false" aria-label="Paste anything to try smart paste" placeholder="Paste a JWT, JSON, timestamp, URL, UUID, colour, cron line or cURL command"></textarea>
@@ -171,7 +170,7 @@
       <div class="sec-head left"><span class="kicker">FAQ</span><h2 id="faqH">Questions people ask first.</h2><p>Still unsure? Open any tool and read its “How and when to use” panel. Each one explains itself.</p><a class="btn" href="#home"><i data-icon="grid"></i>Open the toolbox</a></div>
       <div class="faq">
         <details open><summary>Is DevPocket really free?</summary><div><p>Yes. There is no paid plan, no trial and no account. It is a folder of plain web files, so anyone can host or copy it.</p></div></details>
-        <details><summary>Does anything I paste get sent anywhere?</summary><div><p>No. Every tool runs in JavaScript inside your browser tab, and there is no backend that could receive your input. You can open your browser's network tab and watch: nothing you type or paste ever leaves the page.</p><p>On the live site, the only thing sent is an anonymous visit count (Vercel Web Analytics) and page speed numbers (Vercel Speed Insights). They record which page was opened, like <code>/tools/jwt</code>, plus country and device type. They use no cookies, never see tool input, and switch off when your browser sends Do Not Track. Opened from disk, nothing is sent at all.</p></div></details>
+        <details><summary>Does anything I paste get sent anywhere?</summary><div><p>No. Every tool runs in JavaScript inside your browser tab, and there is no backend that could receive your input. You can open your browser's network tab and watch: nothing you type or paste ever leaves the page.</p><p>On the live site, three anonymous analytics services run. Vercel Web Analytics counts visits, recording which page was opened (like <code>/tools/jwt</code>), country and device type. Vercel Speed Insights measures loading speed. Microsoft Clarity records anonymous clicks and scrolling as heatmaps, with every tool area and the try box blanked out, so it never sees your input or results. None of them set cookies, all three skip page views and Clarity when your browser sends Do Not Track or Global Privacy Control, and opened from disk nothing is sent at all.</p></div></details>
         <details><summary>How does it work offline?</summary><div><p>When you open DevPocket from a website, a service worker saves every file on your device. After that the toolbox opens and works with no internet at all. You can also download the folder and open <code>index.html</code> straight from disk.</p></div></details>
         <details><summary>Can I install it like an app?</summary><div><p>Yes. In Chrome or Edge, use the install icon in the address bar. On a phone, use “Add to Home screen”. It then opens in its own window, like any other app.</p></div></details>
         <details><summary>Is it safe to use with company or customer data?</summary><div><p>That is what it is built for. Since nothing leaves your machine, it is safer than online tools that log what you paste. Still follow your company's rules, and remember that history is kept in your browser until you clear it.</p></div></details>
@@ -254,7 +253,7 @@
 </div>
 
 <!-- ============ Toolbox view ============ -->
-<div id="appView" hidden>
+<div id="appView" hidden data-clarity-mask="True">
 <div class="app">
   <aside class="side" id="side" aria-label="Tools">
     <button class="brand" type="button" data-home aria-label="DevPocket home">

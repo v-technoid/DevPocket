@@ -29,7 +29,7 @@ devpocket/
 │   └── tools.css           Tool screens and every tool widget
 ├── js/
 │   ├── theme-boot.js       Applies the saved theme before first paint (in <head>)
-│   ├── insights.js         Vercel Web Analytics and Speed Insights (live site only)
+│   ├── insights.js         Vercel Web Analytics, Speed Insights and Microsoft Clarity (live site only)
 │   ├── manifest.js         File list and script loader for both pages (shared with sw.js)
 │   ├── core/
 │   │   ├── dp.js           Namespace, registry, helpers (storage, clipboard, encoding, colour, diff, MD5)

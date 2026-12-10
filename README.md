@@ -2,7 +2,7 @@
 
 100 developer tools that run entirely in your browser and keep working with no internet.
 No server, no accounts, no cookies. Your tokens, logs and configs never leave your machine.
-The live site counts anonymous page visits with Vercel Web Analytics and Speed Insights (see below); tool input is never sent.
+The live site uses Vercel Web Analytics, Vercel Speed Insights and Microsoft Clarity (see below), all without cookies; tool input is never sent.
 
 ## Run it
 
@@ -78,9 +78,11 @@ When you change any file, bump `VERSION` in `js/manifest.js` so the offline cach
 | A category | `/c/security` |
 | A tool | `/tools/jwt` |
 
-No cookies, nothing typed into a tool is sent, and page views are skipped when the browser sends Do Not Track or Global Privacy Control.
+**Microsoft Clarity** (project `zq8pum5f57`) adds heatmaps and session replays. It runs in no consent mode, so it sets no cookies and needs no cookie banner. The whole toolbox and the landing try box carry `data-clarity-mask="True"`, so replays show those areas as blank blocks: Clarity never sees tool input or results. Each view is tagged (`clarity("set", "view", "/tools/jwt")`) so you can filter replays by tool.
 
-**Google Search Console.** `sitemap.xml` and `robots.txt` are at the site root, and `index.html` has a canonical link, Open Graph and Twitter preview tags (image: `assets/og-image.png`, rebuilt with `node scripts/build-og.js`) and WebApplication structured data. If the address ever changes from `https://devpocket-ivory.vercel.app/`, update it in `index.html`, `sitemap.xml` and `robots.txt`.
+No cookies, nothing typed into a tool is sent, and page views and Clarity are skipped when the browser sends Do Not Track or Global Privacy Control. The status bar counts outside requests, with Clarity's shown separately as "analytics".
+
+**Google Search Console.** `sitemap.xml` and `robots.txt` are at the site root, and `index.html` has a canonical link, Open Graph and Twitter preview tags (image: `assets/og-image.png`, rebuilt with `node scripts/build-og.js`) and WebApplication structured data. The site is verified with the `google-site-verification` meta tag in `index.html`. If the address ever changes from `https://devpocket-ivory.vercel.app/`, update it in `index.html`, `sitemap.xml` and `robots.txt`.
 
 ## Addresses
 

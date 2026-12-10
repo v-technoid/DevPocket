@@ -265,14 +265,18 @@
     $("#sideNet").textContent = on ? "Ready for offline use" : "Offline mode";
   }
   function watchRequests() {
-    let n = 0;
-    const paint = () => { $("#privacy").innerHTML = DP.icon("shield") + `<span>${n} ${n === 1 ? "request" : "requests"} to other servers</span>`; };
+    let n = 0, a = 0; // a: anonymous analytics (Microsoft Clarity), counted on their own so nothing is hidden
+    const paint = () => {
+      const el = $("#privacy");
+      el.innerHTML = DP.icon("shield") + `<span>${n} ${n === 1 ? "request" : "requests"} to other servers${a ? ` · ${a} analytics` : ""}</span>`;
+      el.title = "Tools never contact other servers. Analytics requests go to Microsoft Clarity and carry no tool input.";
+    };
     paint();
     try {
       new PerformanceObserver((list) => {
         list.getEntries().forEach((en) => {
           if (/^(data|blob):/.test(en.name)) return;
-          try { if (new URL(en.name).origin !== location.origin) n++; } catch (e) {}
+          try { const url = new URL(en.name); if (url.origin !== location.origin) { if (/(^|\.)clarity\.ms$|^c\.bing\.com$/.test(url.hostname)) a++; else n++; } } catch (e) {}
         });
         paint();
       }).observe({ type: "resource", buffered: false });
