@@ -82,7 +82,7 @@ When you change any file, bump `VERSION` in `js/manifest.js` so the offline cach
 
 No cookies, nothing typed into a tool is sent, and page views and Clarity are skipped when the browser sends Do Not Track or Global Privacy Control. The status bar counts outside requests, with Clarity's shown separately as "analytics".
 
-**Google Search Console.** `sitemap.xml` and `robots.txt` are at the site root, and `index.html` has a canonical link, Open Graph and Twitter preview tags (image: `assets/og-image.png`, rebuilt with `node scripts/build-og.js`) and WebApplication structured data. The site is verified with the `google-site-verification` meta tag in `index.html`. If the address ever changes from `https://devpocket-ivory.vercel.app/`, update it in `index.html`, `sitemap.xml` and `robots.txt`.
+**Google Search Console.** `sitemap.xml` and `robots.txt` are at the site root, and `index.html` has a canonical link, Open Graph and Twitter preview tags (image: `assets/og-image.png`, rebuilt with `node scripts/build-og.js`) and WebApplication structured data. The site is verified with the `google-site-verification` meta tag in `index.html`. If the address ever changes from `https://devpockettools.vercel.app/`, update it in `index.html`, `sitemap.xml` and `robots.txt`.
 
 ## Addresses
 

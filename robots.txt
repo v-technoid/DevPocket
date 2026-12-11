@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://devpocket-ivory.vercel.app/sitemap.xml
+Sitemap: https://devpockettools.vercel.app/sitemap.xml
